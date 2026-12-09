@@ -1,0 +1,63 @@
+name: Suggest a resource
+description: Propose a website for the directory
+title: 'Resource suggestion: '
+labels: ['data']
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Resource name
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: URL
+      placeholder: https://
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: Pick the closest existing category. Subcategory is decided in review.
+      options:
+        - development
+        - ai
+        - design
+        - education
+        - productivity
+        - writing
+        - media
+        - business
+        - finance
+        - security
+        - research
+        - utilities
+        - search
+        - marketing
+        - social-media
+        - communication
+        - data
+        - career
+        - freelancing
+        - open-source
+        - documentation
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What does it do, and why is it useful?
+      description: One or two sentences. This becomes the directory description.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirm
+      options:
+        - label: The URL is reachable and uses https
+          required: true
+        - label: I searched the directory and this is not a duplicate
+          required: true

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Live site
+    url: https://opentrace-faizan.vercel.app
+    about: Browse the directory before opening an issue.
+  - name: Contributing guide
+    url: https://github.com/Faizan-khan144/OpenTrace/blob/main/CONTRIBUTING.md
+    about: Schema, validation rules, and PR checklist for adding resources.
