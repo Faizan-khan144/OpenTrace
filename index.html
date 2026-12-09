@@ -1,18 +1,68 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="OpenTrace — a structured map of useful websites and resources across the web. Find the right website for anything."
+      content="OpenTrace â€” a structured map of useful websites and resources across the web. Find the right website for anything."
     />
     <meta name="theme-color" content="#0a0a0a" />
-    <title>OpenTrace — Find the right website for anything.</title>
+    <link rel="canonical" href="https://opentrace-faizan.vercel.app/" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OpenTrace" />
+    <meta property="og:title" content="OpenTrace â€” Find the right website for anything." />
+    <meta
+      property="og:description"
+      content="A structured map of useful websites and resources across the web. Browse categories and subcategories, search instantly, and save what you use."
+    />
+    <meta property="og:url" content="https://opentrace-faizan.vercel.app/" />
+    <meta property="og:image" content="https://opentrace-faizan.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="OpenTrace â€” a structured map of the useful web" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="OpenTrace â€” Find the right website for anything." />
+    <meta
+      name="twitter:description"
+      content="A structured map of useful websites and resources across the web."
+    />
+    <meta name="twitter:image" content="https://opentrace-faizan.vercel.app/og.png" />
+
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <title>OpenTrace â€” Find the right website for anything.</title>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "OpenTrace",
+        "alternateName": "OpenTrace directory",
+        "url": "https://opentrace-faizan.vercel.app/",
+        "description": "A structured map of useful websites and resources across the web.",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://opentrace-faizan.vercel.app/explore?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
+

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://opentrace-faizan.vercel.app/sitemap.xml

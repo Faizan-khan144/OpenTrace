@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Generated at build time from the resource catalog
+public/sitemap.xml
+
 # Environment
 .env
 .env.*
