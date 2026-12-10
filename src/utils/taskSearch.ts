@@ -1,6 +1,7 @@
-import { tokenize } from './search.js'
+import { tokenize } from './search.ts'
+import type { Resource, SearchResult } from '../types.ts'
 
-const INTENT_MAP = {
+const INTENT_MAP: Record<string, string[]> = {
   compress: ['compress', 'compression', 'shrink', 'optimize', 'optimization'],
   images: ['image', 'images', 'photo', 'photos', 'picture', 'jpg', 'png', 'webp'],
   convert: ['convert', 'conversion', 'transformer', 'transform'],
@@ -33,7 +34,7 @@ const INTENT_MAP = {
   analytics: ['analytics', 'metric', 'metrics', 'statistics', 'stats'],
 }
 
-const TAG_SYNONYMS = {
+const TAG_SYNONYMS: Record<string, string[]> = {
   optimization: ['optimize', 'compress', 'compression', 'minify'],
   compression: ['compress', 'compress', 'optimize', 'shrink'],
   'image editing': ['photo', 'photoshop', 'edit photos'],
@@ -42,8 +43,8 @@ const TAG_SYNONYMS = {
   tutorial: ['learn', 'course', 'guide'],
 }
 
-function resolveIntents(terms) {
-  const intents = new Set()
+function resolveIntents(terms: string[]): Set<string> {
+  const intents = new Set<string>()
   for (const term of terms) {
     for (const [intent, keywords] of Object.entries(INTENT_MAP)) {
       if (keywords.includes(term) || keywords.some((k) => term.startsWith(k))) {
@@ -54,7 +55,7 @@ function resolveIntents(terms) {
   return intents
 }
 
-function expandTerm(term) {
+function expandTerm(term: string): string[] {
   const expanded = [term]
   for (const synonyms of Object.values(TAG_SYNONYMS)) {
     if (synonyms.includes(term)) {
@@ -64,7 +65,7 @@ function expandTerm(term) {
   return expanded
 }
 
-export function taskSearchResources(resources, query) {
+export function taskSearchResources(resources: Resource[], query: string): SearchResult[] {
   const terms = tokenize(query)
   if (terms.length === 0) return []
 

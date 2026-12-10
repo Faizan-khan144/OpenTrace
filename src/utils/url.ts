@@ -1,4 +1,4 @@
-export function normalizeUrl(raw) {
+export function normalizeUrl(raw: string): string {
   if (!raw) return ''
   let value = raw.trim()
   if (!/^https?:\/\//i.test(value)) {
@@ -7,7 +7,7 @@ export function normalizeUrl(raw) {
   return value
 }
 
-export function hostnameOf(url) {
+export function hostnameOf(url: string): string {
   try {
     return new URL(normalizeUrl(url)).hostname.replace(/^www\./, '')
   } catch {
@@ -15,7 +15,7 @@ export function hostnameOf(url) {
   }
 }
 
-export function isValidHttpUrl(raw) {
+export function isValidHttpUrl(raw: string): boolean {
   const value = (raw || '').trim()
   if (!value) return false
   try {
