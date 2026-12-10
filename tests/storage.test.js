@@ -5,7 +5,7 @@ import {
   writeStorage,
   removeStorage,
   storageKey,
-} from '../src/utils/storage.js'
+} from '../src/utils/storage.ts'
 
 function memoryStore() {
   const map = new Map()

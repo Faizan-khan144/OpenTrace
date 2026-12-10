@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { resources } from '../src/data/resources/index.js'
-import { searchResources, tokenize } from '../src/utils/search.js'
+import { searchResources, tokenize } from '../src/utils/search.ts'
 
 test('tokenize strips stopwords and noise', () => {
   assert.deepEqual(tokenize('I need a website to compress images'), [

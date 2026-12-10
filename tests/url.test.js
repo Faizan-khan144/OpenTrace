@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { normalizeUrl, hostnameOf, isValidHttpUrl } from '../src/utils/url.js'
+import { normalizeUrl, hostnameOf, isValidHttpUrl } from '../src/utils/url.ts'
 
 test('normalizeUrl adds https when missing', () => {
   assert.equal(normalizeUrl('example.com'), 'https://example.com')

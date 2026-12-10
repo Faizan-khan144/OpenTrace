@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { resources } from '../src/data/resources/index.js'
-import { taskSearchResources } from '../src/utils/taskSearch.js'
+import { taskSearchResources } from '../src/utils/taskSearch.ts'
 
 test('empty or trivial queries return nothing', () => {
   assert.deepEqual(taskSearchResources(resources, ''), [])

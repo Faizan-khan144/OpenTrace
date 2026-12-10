@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { applyFilters, appliesFilters, filtersActive } from '../src/utils/filters.js'
+import { applyFilters, appliesFilters, filtersActive } from '../src/utils/filters.ts'
 
 const sample = [
   { id: 'a', category: 'development', subcategory: 'code-hosting', pricing: 'Free', platform: 'Web', type: 'platform', verified: true, featured: true },
