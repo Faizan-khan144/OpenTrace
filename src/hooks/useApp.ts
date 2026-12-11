@@ -1,5 +1,5 @@
 import { useContext } from 'react'
-import { AppContext } from '../context/AppContext.js'
+import { AppContext } from '../context/AppContext.ts'
 
 export function useApp() {
   const ctx = useContext(AppContext)

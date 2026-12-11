@@ -1,13 +1,13 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
-import { AppContext } from './AppContext.js'
-import { useTheme } from '../hooks/useTheme.js'
-import { useFavorites } from '../hooks/useFavorites.js'
-import { useCollections } from '../hooks/useCollections.js'
-import { useRecent } from '../hooks/useRecent.js'
-import { useNotes } from '../hooks/useNotes.js'
-import { useSubmissions } from '../hooks/useSubmissions.js'
-import { useReports } from '../hooks/useReports.js'
-import { useDataManager } from '../hooks/useDataManager.js'
+import { AppContext } from './AppContext.ts'
+import { useTheme } from '../hooks/useTheme.ts'
+import { useFavorites } from '../hooks/useFavorites.ts'
+import { useCollections } from '../hooks/useCollections.ts'
+import { useRecent } from '../hooks/useRecent.ts'
+import { useNotes } from '../hooks/useNotes.ts'
+import { useSubmissions } from '../hooks/useSubmissions.ts'
+import { useReports } from '../hooks/useReports.ts'
+import { useDataManager } from '../hooks/useDataManager.ts'
 
 export function AppProvider({ children }) {
   const themeApi = useTheme()

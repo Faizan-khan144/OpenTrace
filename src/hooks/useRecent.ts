@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { useLocalStorage } from './useLocalStorage.js'
+import { useLocalStorage } from './useLocalStorage.ts'
 
 export const RECENT_LIMIT = 60
 

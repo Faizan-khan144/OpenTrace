@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useLocalStorage } from './useLocalStorage.js'
+import { useLocalStorage } from './useLocalStorage.ts'
 
 const prefersDark = () =>
   typeof window !== 'undefined' &&

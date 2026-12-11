@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { useLocalStorage } from './useLocalStorage.js'
+import { useLocalStorage } from './useLocalStorage.ts'
 
 function createId() {
   if (typeof crypto !== 'undefined' && crypto.randomUUID) {

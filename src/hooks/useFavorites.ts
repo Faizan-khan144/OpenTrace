@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { useLocalStorage } from './useLocalStorage.js'
+import { useLocalStorage } from './useLocalStorage.ts'
 
 export function useFavorites() {
   const [favorites, setFavorites] = useLocalStorage('favorites', [])
