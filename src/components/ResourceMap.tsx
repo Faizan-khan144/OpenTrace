@@ -3,7 +3,7 @@ import { ChevronDown, ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { categories } from '../data/categories.js'
 import { getByCategory, resources } from '../data/resources/index.js'
-import CategoryIcon from './CategoryIcon.jsx'
+import CategoryIcon from './CategoryIcon'
 
 function ResourceLink({ resource }) {
   return (
@@ -17,12 +17,21 @@ function ResourceLink({ resource }) {
   )
 }
 
+function Disclosure({ open, children }) {
+  return (
+    <div className="disclosure" data-open={open}>
+      <div inert={!open}>{children}</div>
+    </div>
+  )
+}
+
 function SubcategoryGroup({ subcategory, items }) {
   const [open, setOpen] = useState(true)
   return (
     <div>
       <button
         onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
         className="flex w-full items-center justify-between rounded-md px-2 py-1 text-left transition-colors hover:bg-surface2"
       >
         <span className="font-mono text-[11px] uppercase tracking-wider text-faint">
@@ -37,13 +46,13 @@ function SubcategoryGroup({ subcategory, items }) {
           )}
         </span>
       </button>
-      {open && (
+      <Disclosure open={open}>
         <div className="mt-1 space-y-0.5 border-l border-line pl-3">
           {items.map((resource) => (
             <ResourceLink key={resource.id} resource={resource} />
           ))}
         </div>
-      )}
+      </Disclosure>
     </div>
   )
 }
@@ -88,7 +97,7 @@ function CategoryPanel({ category, defaultOpen, index }) {
         </div>
       </button>
 
-      {open && (
+      <Disclosure open={open}>
         <div className="animate-fade-in border-t border-line px-3 py-3">
           <div className="grid gap-4 md:grid-cols-2">
             {category.subcategories.map((subcategory) => {
@@ -112,7 +121,7 @@ function CategoryPanel({ category, defaultOpen, index }) {
             View all {count} resources →
           </Link>
         </div>
-      )}
+      </Disclosure>
     </div>
   )
 }

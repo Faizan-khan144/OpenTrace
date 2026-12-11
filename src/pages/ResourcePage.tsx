@@ -16,15 +16,15 @@ import {
 } from 'lucide-react'
 import { resources, getRelated } from '../data/resources/index.js'
 import { getCategory, subcategoryLabel } from '../data/categories.js'
-import { useApp } from '../hooks/useApp.js'
-import { normalizeUrl, hostnameOf } from '../utils/url.js'
-import Modal from '../components/Modal.jsx'
-import Tag from '../components/Tag.jsx'
-import VerifiedBadge from '../components/VerifiedBadge.jsx'
-import ResourceGrid from '../components/ResourceGrid.jsx'
-import CategoryIcon from '../components/CategoryIcon.jsx'
-import EmptyState from '../components/EmptyState.jsx'
-import useDocumentTitle from '../hooks/useDocumentTitle.js'
+import { useApp } from '../hooks/useApp.ts'
+import { normalizeUrl, hostnameOf } from '../utils/url.ts'
+import Modal from '../components/Modal'
+import Tag from '../components/Tag'
+import VerifiedBadge from '../components/VerifiedBadge'
+import ResourceGrid from '../components/ResourceGrid'
+import CategoryIcon from '../components/CategoryIcon'
+import EmptyState from '../components/EmptyState'
+import useDocumentTitle from '../hooks/useDocumentTitle.ts'
 
 function Field({ label, value, mono = false }) {
   return (
@@ -285,7 +285,17 @@ export default function ResourcePage() {
 
           {related.length > 0 && (
             <div>
-              <h2 className="mb-4 text-sm font-semibold text-ink">Related resources</h2>
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-sm font-semibold text-ink">Related resources</h2>
+                {!resource.local && (
+                  <Link
+                    to={`/alternatives/${resource.id}`}
+                    className="font-mono text-[11px] uppercase tracking-wider text-accent-soft transition-colors hover:text-accent"
+                  >
+                    See all alternatives →
+                  </Link>
+                )}
+              </div>
               <ResourceGrid resources={related} />
             </div>
           )}
@@ -354,6 +364,18 @@ export default function ResourcePage() {
               </div>
               <Link to={`/category/${category.id}`} className="btn-ghost w-full">
                 <Globe size={14} /> View category
+              </Link>
+            </div>
+          )}
+
+          {!resource.local && (
+            <div className="panel p-5">
+              <h2 className="text-sm font-semibold text-ink">Looking for something else?</h2>
+              <p className="mt-1.5 text-[13px] leading-relaxed text-sub">
+                Compare {resource.name} with similar resources in the directory.
+              </p>
+              <Link to={`/alternatives/${resource.id}`} className="btn-ghost mt-4 w-full">
+                View alternatives
               </Link>
             </div>
           )}

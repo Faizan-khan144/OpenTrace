@@ -1,4 +1,4 @@
-import Modal from './Modal.jsx'
+import Modal from './Modal'
 
 const SHORTCUTS = [
   { keys: ['/'], label: 'Focus search' },

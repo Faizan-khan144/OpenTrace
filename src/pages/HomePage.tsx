@@ -9,12 +9,12 @@ import {
 } from 'lucide-react'
 import { categories } from '../data/categories.js'
 import { getFeatured, resources } from '../data/resources/index.js'
-import SearchBar from '../components/SearchBar.jsx'
-import ResourceGrid from '../components/ResourceGrid.jsx'
-import ResourceMap from '../components/ResourceMap.jsx'
-import CategoryIcon from '../components/CategoryIcon.jsx'
-import { useApp } from '../hooks/useApp.js'
-import useDocumentTitle from '../hooks/useDocumentTitle.js'
+import SearchBar from '../components/SearchBar'
+import ResourceGrid from '../components/ResourceGrid'
+import ResourceMap from '../components/ResourceMap'
+import CategoryIcon from '../components/CategoryIcon'
+import { useApp } from '../hooks/useApp.ts'
+import useDocumentTitle from '../hooks/useDocumentTitle.ts'
 
 function PopularResources({ limit = 6 }) {
   const { favorites, recent } = useApp()
@@ -49,25 +49,39 @@ export default function HomePage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6">
-      <section className="animate-page-in border-b border-line py-16 sm:py-20">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="mb-4 font-mono text-[11px] uppercase tracking-widest text-accent-soft">
+      <section className="relative isolate animate-page-in border-b border-line py-16 sm:py-24">
+        <div
+          aria-hidden="true"
+          className="hero-surface pointer-events-none absolute -inset-x-4 -top-16 bottom-0 sm:-inset-x-6"
+        />
+        <div
+          aria-hidden="true"
+          className="hero-aurora pointer-events-none absolute -inset-x-6 -top-32 sm:-inset-x-10"
+        />
+        <div className="relative mx-auto max-w-3xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-accent-soft backdrop-blur">
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
+            </span>
             OpenTrace
-          </p>
-          <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-5xl">
+          </span>
+          <h1 className="mt-5 text-balance text-3xl font-semibold tracking-[-0.02em] text-ink sm:text-6xl">
             Find the right website
-            <span className="text-sub"> for anything.</span>
+            <span className="mt-1 block text-sub">for anything.</span>
           </h1>
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-sub sm:text-base">
+          <p className="mx-auto mt-5 max-w-xl text-balance text-sm leading-relaxed text-sub sm:text-base">
             A structured map of useful websites and resources across the web —
             organized into categories, subcategories, and instantly searchable entries.
           </p>
           <div className="mx-auto mt-8 max-w-2xl">
             <SearchBar size="large" />
           </div>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-wider text-faint">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 font-mono text-[11px] uppercase tracking-wider text-faint">
             <span className="flex items-center gap-1.5"><Layers size={12} /> {categories.length} categories</span>
+            <span aria-hidden="true" className="text-line2">/</span>
             <span className="flex items-center gap-1.5"><FolderOpen size={12} /> {subcategoryCount} subcategories</span>
+            <span aria-hidden="true" className="text-line2">/</span>
             <span className="flex items-center gap-1.5"><Compass size={12} /> {resources.length} resources</span>
           </div>
         </div>
@@ -166,7 +180,7 @@ export default function HomePage() {
             <Link
               key={category.id}
               to={`/category/${category.id}`}
-              className="group panel flex items-center gap-3 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-line2"
+              className="group panel flex items-center gap-3 p-4 transition-transform duration-200 ease-out hover:-translate-y-1 hover:border-line2"
               style={{ animationDelay: `${category.id.length}ms` }}
             >
               <span

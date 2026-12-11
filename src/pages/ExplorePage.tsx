@@ -1,59 +1,61 @@
-﻿import { useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useMemo, useState } from 'react'
+import { useSearchParams, Link } from 'react-router-dom'
 import { SlidersHorizontal, X } from 'lucide-react'
 import { resources, getByCategory } from '../data/resources/index.js'
 import { categories } from '../data/categories.js'
-import { searchResources } from '../utils/search.js'
-import { taskSearchResources } from '../utils/taskSearch.js'
-import { applyFilters, filtersActive } from '../utils/filters.js'
-import SearchBar from '../components/SearchBar.jsx'
-import FiltersPanel from '../components/FiltersPanel.jsx'
-import ResourceGrid from '../components/ResourceGrid.jsx'
-import PageHeader from '../components/PageHeader.jsx'
-import useDocumentTitle from '../hooks/useDocumentTitle.js'
-import { useLocalStorage } from '../hooks/useLocalStorage.js'
-
-const SORT_OPTIONS = [
-  { id: 'relevance', label: 'Top match' },
-  { id: 'name', label: 'Name A–Z' },
-  { id: 'verified', label: 'Verified first' },
-  { id: 'featured', label: 'Featured first' },
-]
-
-const EMPTY_FILTERS = {
-  category: '',
-  subcategory: '',
-  pricing: [],
-  platform: [],
-  type: [],
-  verified: false,
-  featured: false,
-}
+import { searchResources } from '../utils/search.ts'
+import { taskSearchResources } from '../utils/taskSearch.ts'
+import { applyFilters, filtersActive } from '../utils/filters.ts'
+import { searchCategories, categoryMatchHref, categoryMatchLabel } from '../utils/categorySearch.ts'
+import {
+  EMPTY_FILTERS,
+  SORT_OPTIONS,
+  buildExploreParams,
+  parseExploreParams,
+} from '../utils/urlState.ts'
+import SearchBar from '../components/SearchBar'
+import FiltersPanel from '../components/FiltersPanel'
+import ResourceGrid from '../components/ResourceGrid'
+import PageHeader from '../components/PageHeader'
+import useDocumentTitle from '../hooks/useDocumentTitle.ts'
 
 const PAGE_SIZE = 24
 
 export default function ExplorePage() {
-  const [params] = useSearchParams()
-  const urlQuery = params.get('q') || ''
-
-  const [query, setQuery] = useState(urlQuery)
-  const [prevUrlQuery, setPrevUrlQuery] = useState(urlQuery)
-  const [sort, setSort] = useLocalStorage('exploreSort', 'relevance')
-  const [filters, setFilters] = useState(EMPTY_FILTERS)
+  const [params, setParams] = useSearchParams()
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
 
-  useDocumentTitle('Explore · OpenTrace')
+  const paramsKey = params.toString()
+  // The URL is the single source of truth, so every filtered view is linkable.
+  const { query, sort, filters } = useMemo(
+    () => parseExploreParams(params),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [paramsKey],
+  )
 
-  if (prevUrlQuery !== urlQuery) {
-    setPrevUrlQuery(urlQuery)
-    setQuery(urlQuery)
+  useDocumentTitle(query ? `${query} � Explore � OpenTrace` : 'Explore � OpenTrace')
+
+  const applyState = (next, { replace = false } = {}) => {
+    setParams(buildExploreParams(next), { replace })
     setVisibleCount(PAGE_SIZE)
   }
 
+  const setQuery = (value) => {
+    applyState({ query: value, sort, filters }, { replace: true })
+  }
+
   const changeFilters = (updater) => {
-    setFilters(updater)
-    setVisibleCount(PAGE_SIZE)
+    const patch = typeof updater === 'function' ? updater(filters) : updater
+    applyState({ query, sort, filters: { ...filters, ...patch } })
+  }
+
+  const changeSort = (value) => {
+    applyState({ query, sort: value, filters })
+  }
+
+  const resetAll = () => {
+    applyState({ query: '', sort: 'relevance', filters: EMPTY_FILTERS })
   }
 
   const counts = useMemo(
@@ -76,6 +78,11 @@ export default function ExplorePage() {
       featured: resources.filter((r) => r.featured).length,
     }),
     [],
+  )
+
+  const directoryMatches = useMemo(
+    () => (query.trim().length > 1 ? searchCategories(query, 4) : []),
+    [query],
   )
 
   const results = useMemo(() => {
@@ -112,6 +119,7 @@ export default function ExplorePage() {
   }, [query, sort, filters])
 
   const hasFilters = filtersActive(filters)
+  const viewIsCustomized = hasFilters || Boolean(query.trim()) || sort !== 'relevance'
 
   const shown = results.slice(0, visibleCount)
 
@@ -120,18 +128,32 @@ export default function ExplorePage() {
       <PageHeader
         eyebrow="Explore"
         title="Browse the directory"
-        description="Search by name, description, category, or tags — or describe the task and OpenTrace will suggest the right resources."
+        description="Search by name, description, category, or tags � or describe the task and OpenTrace will suggest the right resources."
       />
 
       <div className="mb-8 max-w-2xl">
-        <SearchBar
-          autoFocus
-          large
-        />
+        <SearchBar autoFocus large value={query} onValueChange={setQuery} />
         <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-faint">
           Try: "I need a website to compress images"
         </p>
       </div>
+
+      {directoryMatches.length > 0 && (
+        <div className="mb-6 flex flex-wrap items-center gap-2">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-faint">
+            Matching categories
+          </span>
+          {directoryMatches.map((match) => (
+            <Link
+              key={match.key}
+              to={categoryMatchHref(match)}
+              className="chip transition-colors hover:border-accent-soft hover:text-accent-soft"
+            >
+              {categoryMatchLabel(match)}
+            </Link>
+          ))}
+        </div>
+      )}
 
       <div className="flex flex-col gap-6 lg:flex-row">
         <aside className="hidden w-72 shrink-0 lg:block">
@@ -142,9 +164,9 @@ export default function ExplorePage() {
 
         <div className="min-w-0 flex-1">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-sub">
+            <p className="text-sm text-sub" aria-live="polite">
               <span className="font-semibold text-ink">{results.length}</span> resource{results.length === 1 ? '' : 's'}
-              {hasFilters && ' · filtered'}
+              {hasFilters && ' � filtered'}
             </p>
             <div className="flex items-center gap-2">
               <button
@@ -156,10 +178,7 @@ export default function ExplorePage() {
               </button>
               <select
                 value={sort}
-                onChange={(e) => {
-                  setSort(e.target.value)
-                  setVisibleCount(PAGE_SIZE)
-                }}
+                onChange={(e) => changeSort(e.target.value)}
                 className="input-base w-auto py-1.5 font-mono text-[11px] uppercase tracking-wider"
                 aria-label="Sort results"
               >
@@ -169,6 +188,15 @@ export default function ExplorePage() {
               </select>
             </div>
           </div>
+
+          {viewIsCustomized && (
+            <button
+              onClick={resetAll}
+              className="mb-4 inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-faint transition-colors hover:text-accent-soft"
+            >
+              <X size={12} /> Reset view
+            </button>
+          )}
 
           <ResourceGrid resources={shown} />
 
@@ -181,18 +209,6 @@ export default function ExplorePage() {
                 Show more ({results.length - visibleCount} remaining)
               </button>
             </div>
-          )}
-
-          {query.trim() && results.length > 0 && (
-            <button
-              onClick={() => {
-                setQuery('')
-                setVisibleCount(PAGE_SIZE)
-              }}
-              className="mt-6 inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-faint transition-colors hover:text-accent-soft"
-            >
-              <X size={12} /> Clear search
-            </button>
           )}
         </div>
       </div>

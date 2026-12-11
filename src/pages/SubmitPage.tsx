@@ -1,12 +1,12 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { CheckCircle2, Send, Trash2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { categories } from '../data/categories.js'
-import { useApp } from '../hooks/useApp.js'
-import { isValidHttpUrl } from '../utils/url.js'
-import PageHeader from '../components/PageHeader.jsx'
-import Tag from '../components/Tag.jsx'
-import useDocumentTitle from '../hooks/useDocumentTitle.js'
+import { useApp } from '../hooks/useApp.ts'
+import { isValidHttpUrl } from '../utils/url.ts'
+import PageHeader from '../components/PageHeader'
+import Tag from '../components/Tag'
+import useDocumentTitle from '../hooks/useDocumentTitle.ts'
 
 const EMPTY_FORM = {
   name: '',
@@ -19,9 +19,9 @@ const EMPTY_FORM = {
 
 export default function SubmitPage() {
   const { addSubmission, submissions, removeSubmission, notify } = useApp()
-  useDocumentTitle('Submit a resource · OpenTrace')
+  useDocumentTitle('Submit a resource Â· OpenTrace')
   const [form, setForm] = useState(EMPTY_FORM)
-  const [errors, setErrors] = useState({})
+  const [errors, setErrors] = useState<Record<string, string>>({})
 
   const selectedCategory = categories.find((c) => c.id === form.category)
 
@@ -122,7 +122,7 @@ export default function SubmitPage() {
               onChange={(e) => set({ category: e.target.value, subcategory: '' })}
               className={`input-base ${errors.category ? 'border-red-400/50' : ''}`}
             >
-              <option value="">Select a category…</option>
+              <option value="">Select a categoryâ€¦</option>
               {categories.map((c) => (
                 <option key={c.id} value={c.id}>{c.name}</option>
               ))}
@@ -140,7 +140,7 @@ export default function SubmitPage() {
               className={`input-base ${errors.subcategory ? 'border-red-400/50' : ''}`}
             >
               <option value="">
-                {selectedCategory ? 'Select a subcategory…' : 'Pick a category first'}
+                {selectedCategory ? 'Select a subcategoryâ€¦' : 'Pick a category first'}
               </option>
               {selectedCategory?.subcategories.map((s) => (
                 <option key={s.id} value={s.id}>{s.name}</option>
@@ -165,7 +165,7 @@ export default function SubmitPage() {
 
         <div className="flex items-center justify-end gap-2 border-t border-line pt-5">
           <span className="mr-auto font-mono text-[11px] text-faint">
-            Stored locally · never leaves your browser
+            Stored locally Â· never leaves your browser
           </span>
           <button type="submit" className="btn-primary">
             <Send size={14} /> Submit resource
@@ -193,7 +193,7 @@ export default function SubmitPage() {
                       </span>
                     </div>
                     <p className="mt-0.5 truncate font-mono text-[11px] text-faint">
-                      {sub.url} · {category?.name} / {subcategory?.name}
+                      {sub.url} Â· {category?.name} / {subcategory?.name}
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
@@ -226,3 +226,4 @@ export default function SubmitPage() {
     </div>
   )
 }
+

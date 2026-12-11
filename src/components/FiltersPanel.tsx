@@ -1,6 +1,6 @@
 import { SlidersHorizontal, X } from 'lucide-react'
 import { categories } from '../data/categories.js'
-import { PRICING_OPTIONS, TYPE_OPTIONS } from '../utils/filters.js'
+import { PRICING_OPTIONS, TYPE_OPTIONS } from '../utils/filters.ts'
 
 function Toggle({
   label,
@@ -21,8 +21,12 @@ function Toggle({
   )
 }
 
-export default function FiltersPanel({ filters, setFilters, counts, onClose }) {
-  const set = (patch) => setFilters((prev) => ({ ...prev, ...patch }))
+export default function FiltersPanel({ filters, setFilters, counts, onClose = null }) {
+  const set = (patch) =>
+    setFilters((prev) => {
+      const next = typeof patch === 'function' ? patch(prev) : patch
+      return { ...prev, ...next }
+    })
 
   const toggleInList = (key, value) =>
     set((prev) => {

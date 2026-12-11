@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Menu, Moon, Sun, X } from 'lucide-react'
-import { useApp } from '../../hooks/useApp.js'
-import SearchBar from '../SearchBar.jsx'
+import { useApp } from '../../hooks/useApp.ts'
+import SearchBar from '../SearchBar'
 
 const NAV_LINKS = [
   { to: '/', label: 'Map', end: true },
@@ -28,12 +28,26 @@ export function LogoMark({ size = 26 }) {
 export default function TopNav() {
   const { theme, toggleTheme } = useApp()
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   const closeMobile = () => setMobileOpen(false)
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-canvas/90 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-30 border-b backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-300 ${
+        scrolled
+          ? 'border-line bg-canvas/85 shadow-[0_18px_40px_-32px_rgba(0,0,0,0.9)]'
+          : 'border-line/60 bg-canvas/70'
+      }`}
+    >
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
         <Link to="/" className="flex shrink-0 items-center gap-2.5" onClick={closeMobile}>
           <LogoMark />
@@ -53,9 +67,7 @@ export default function TopNav() {
               to={link.to}
               end={link.end}
               className={({ isActive }) =>
-                `rounded-md px-2.5 py-1.5 text-[13px] transition-colors ${
-                  isActive ? 'text-ink' : 'text-sub hover:text-ink'
-                }`
+                `nav-link ${isActive ? 'text-ink' : 'text-sub hover:text-ink'}`
               }
             >
               {link.label}
@@ -67,9 +79,13 @@ export default function TopNav() {
           <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="rounded-lg p-2 text-sub transition-colors hover:bg-surface2 hover:text-ink"
+            className="group rounded-lg p-2 text-sub transition-colors hover:bg-surface2 hover:text-ink"
           >
-            {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+            {theme === 'dark' ? (
+              <Sun size={17} className="transition-transform duration-300 group-hover:rotate-45" />
+            ) : (
+              <Moon size={17} className="transition-transform duration-300 group-hover:-rotate-12" />
+            )}
           </button>
           <button
             onClick={() => setMobileOpen((v) => !v)}
@@ -82,7 +98,7 @@ export default function TopNav() {
       </div>
 
       {mobileOpen && (
-        <div className="animate-fade-in border-t border-line bg-canvas lg:hidden">
+        <div className="animate-menu-in border-t border-line bg-canvas lg:hidden">
           <div className="mx-auto max-w-7xl space-y-3 px-4 py-4 sm:px-6">
             <SearchBar onNavigate={closeMobile} />
             <nav className="grid gap-1">

@@ -1,11 +1,11 @@
 import { Star } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { resources } from '../data/resources/index.js'
-import { useApp } from '../hooks/useApp.js'
-import ResourceGrid from '../components/ResourceGrid.jsx'
-import PageHeader from '../components/PageHeader.jsx'
-import EmptyState from '../components/EmptyState.jsx'
-import useDocumentTitle from '../hooks/useDocumentTitle.js'
+import { useApp } from '../hooks/useApp.ts'
+import ResourceGrid from '../components/ResourceGrid'
+import PageHeader from '../components/PageHeader'
+import EmptyState from '../components/EmptyState'
+import useDocumentTitle from '../hooks/useDocumentTitle.ts'
 
 export default function FavoritesPage() {
   const { favorites } = useApp()

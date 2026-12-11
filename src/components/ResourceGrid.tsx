@@ -1,5 +1,5 @@
-import ResourceCard from './ResourceCard.jsx'
-import EmptyState from './EmptyState.jsx'
+import ResourceCard from './ResourceCard'
+import EmptyState from './EmptyState'
 import { SearchX } from 'lucide-react'
 
 export default function ResourceGrid({ resources, emptyTitle = 'No resources found', emptyDescription = 'Try adjusting your search or filters.' }) {

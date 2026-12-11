@@ -3,12 +3,12 @@ import { Link, useParams } from 'react-router-dom'
 import { ChevronLeft } from 'lucide-react'
 import { getCategory } from '../data/categories.js'
 import { getByCategory } from '../data/resources/index.js'
-import { searchResources } from '../utils/search.js'
-import CategoryIcon from '../components/CategoryIcon.jsx'
-import Tag from '../components/Tag.jsx'
-import ResourceGrid from '../components/ResourceGrid.jsx'
-import EmptyState from '../components/EmptyState.jsx'
-import useDocumentTitle from '../hooks/useDocumentTitle.js'
+import { searchResources } from '../utils/search.ts'
+import CategoryIcon from '../components/CategoryIcon'
+import Tag from '../components/Tag'
+import ResourceGrid from '../components/ResourceGrid'
+import EmptyState from '../components/EmptyState'
+import useDocumentTitle from '../hooks/useDocumentTitle.ts'
 
 export default function CategoryPage() {
   const { categoryId } = useParams()

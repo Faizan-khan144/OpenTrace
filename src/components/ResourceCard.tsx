@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { ExternalLink, FolderPlus } from 'lucide-react'
-import { useApp } from '../hooks/useApp.js'
-import Modal from './Modal.jsx'
-import EmptyState from './EmptyState.jsx'
-import VerifiedBadge from './VerifiedBadge.jsx'
-import Tag from './Tag.jsx'
+import { useApp } from '../hooks/useApp.ts'
+import Modal from './Modal'
+import EmptyState from './EmptyState'
+import VerifiedBadge from './VerifiedBadge'
+import Tag from './Tag'
 import { getCategory, subcategoryLabel } from '../data/categories.js'
-import { hostnameOf } from '../utils/url.js'
+import { hostnameOf } from '../utils/url.ts'
 import { Link } from 'react-router-dom'
 
 export default function ResourceCard({ resource, index = 0 }) {
@@ -49,8 +49,8 @@ export default function ResourceCard({ resource, index = 0 }) {
       <Link
         ref={cardRef}
         to={`/resource/${resource.id}`}
-        className={`group stagger-item relative flex flex-col rounded-xl border bg-surface p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-line2 hover:shadow-lg hover:shadow-black/10 ${
-          inAnyCollection ? 'border-amber-400/40' : 'border-line'
+        className={`card group stagger-item ${
+          inAnyCollection ? 'border-amber-400/40' : ''
         }`}
       >
         <div className="mb-3 flex items-start justify-between gap-3">
@@ -74,7 +74,7 @@ export default function ResourceCard({ resource, index = 0 }) {
             <button
               onClick={handleFavorite}
               aria-label={isFav ? 'Remove favorite' : 'Add favorite'}
-              className={`rounded-md p-1.5 transition-colors ${
+              className={`rounded-md p-1.5 transition-transform duration-200 hover:scale-110 ${
                 isFav ? 'text-accent' : 'text-faint hover:text-accent-soft'
               }`}
             >
@@ -119,7 +119,7 @@ export default function ResourceCard({ resource, index = 0 }) {
                 setPickerOpen(true)
               }}
               aria-label="Add to collection"
-              className={`rounded-md p-1.5 transition-colors ${
+              className={`rounded-md p-1.5 transition-transform duration-200 hover:scale-110 ${
                 inAnyCollection
                   ? 'text-amber-400'
                   : 'text-faint hover:text-amber-400'
@@ -127,7 +127,7 @@ export default function ResourceCard({ resource, index = 0 }) {
             >
               <FolderPlus size={16} />
             </button>
-            <span className="flex h-7 w-7 items-center justify-center rounded-md border border-line text-faint transition-colors group-hover:border-accent/40 group-hover:text-accent-soft">
+            <span className="flex h-7 w-7 items-center justify-center rounded-md border border-line text-faint transition-colors duration-200 group-hover:border-accent/40 group-hover:text-accent-soft group-hover:translate-x-0.5">
               <ExternalLink size={13} />
             </span>
           </div>

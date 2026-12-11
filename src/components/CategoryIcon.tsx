@@ -1,4 +1,4 @@
-import {
+﻿import {
   Briefcase,
   CheckSquare,
   Clapperboard,
@@ -46,7 +46,7 @@ const ICONS = {
   Wrench,
 }
 
-export default function CategoryIcon({ name, size = 18, className, strokeWidth = 1.75 }) {
+export default function CategoryIcon({ name, size = 18, className = null, strokeWidth = 1.75 }) {
   const Icon = ICONS[name] || Globe
   return <Icon size={size} className={className} strokeWidth={strokeWidth} />
 }

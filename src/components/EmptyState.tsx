@@ -1,8 +1,8 @@
-export default function EmptyState({
-  icon: Icon,
+﻿export default function EmptyState({
+  icon: Icon = null,
   title,
   description,
-  action,
+  action = null,
 }) {
   return (
     <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-line2 bg-surface/40 px-6 py-16 text-center">

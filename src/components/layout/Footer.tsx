@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { categories } from '../../data/categories.js'
-import { LogoMark } from './TopNav.jsx'
+import { LogoMark } from './TopNav'
 
 export default function Footer() {
   return (
@@ -27,11 +27,11 @@ export default function Footer() {
               Explore
             </p>
             <ul className="space-y-2 text-sm">
-              <li><Link className="text-sub transition-colors hover:text-ink" to="/explore">Explore all resources</Link></li>
-              <li><Link className="text-sub transition-colors hover:text-ink" to="/favorites">Favorites</Link></li>
-              <li><Link className="text-sub transition-colors hover:text-ink" to="/collections">Collections</Link></li>
-              <li><Link className="text-sub transition-colors hover:text-ink" to="/recent">Recently visited</Link></li>
-              <li><Link className="text-sub transition-colors hover:text-ink" to="/submit">Submit a resource</Link></li>
+              <li><Link className="link-underline" to="/explore">Explore all resources</Link></li>
+              <li><Link className="link-underline" to="/favorites">Favorites</Link></li>
+              <li><Link className="link-underline" to="/collections">Collections</Link></li>
+              <li><Link className="link-underline" to="/recent">Recently visited</Link></li>
+              <li><Link className="link-underline" to="/submit">Submit a resource</Link></li>
             </ul>
           </div>
 
@@ -43,7 +43,7 @@ export default function Footer() {
               {categories.slice(0, 8).map((c) => (
                 <li key={c.id}>
                   <Link
-                    className="text-sub transition-colors hover:text-ink"
+                    className="link-underline"
                     to={`/category/${c.id}`}
                   >
                     {c.name}

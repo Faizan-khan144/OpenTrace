@@ -20,9 +20,9 @@ import {
 } from 'lucide-react'
 import { categories } from '../data/categories.js'
 import { resources } from '../data/resources/index.js'
-import { useApp } from '../hooks/useApp.js'
-import { LogoMark } from '../components/layout/TopNav.jsx'
-import useDocumentTitle from '../hooks/useDocumentTitle.js'
+import { useApp } from '../hooks/useApp.ts'
+import { LogoMark } from '../components/layout/TopNav'
+import useDocumentTitle from '../hooks/useDocumentTitle.ts'
 
 const FEATURES = [
   {

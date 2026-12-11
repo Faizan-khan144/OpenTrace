@@ -1,4 +1,4 @@
-export default function Tag({ label, active = false, onClick }) {
+﻿export default function Tag({ label, active = false, onClick = null }: any) {
   if (onClick) {
     return (
       <button
@@ -15,3 +15,4 @@ export default function Tag({ label, active = false, onClick }) {
   }
   return <span className="chip">{label}</span>
 }
+

@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { GitBranch, Trash2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { useApp } from '../hooks/useApp.js'
+import { useApp } from '../hooks/useApp.ts'
 import { resources } from '../data/resources/index.js'
-import ResourceGrid from '../components/ResourceGrid.jsx'
-import PageHeader from '../components/PageHeader.jsx'
-import EmptyState from '../components/EmptyState.jsx'
-import Modal from '../components/Modal.jsx'
-import useDocumentTitle from '../hooks/useDocumentTitle.js'
+import ResourceGrid from '../components/ResourceGrid'
+import PageHeader from '../components/PageHeader'
+import EmptyState from '../components/EmptyState'
+import Modal from '../components/Modal'
+import useDocumentTitle from '../hooks/useDocumentTitle.ts'
 
 export default function CollectionsPage() {
   const {

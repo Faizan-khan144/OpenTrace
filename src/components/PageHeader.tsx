@@ -1,4 +1,4 @@
-export default function PageHeader({ eyebrow, title, description, actions, icon }) {
+﻿export default function PageHeader({ eyebrow = null, title, description = null, actions = null, icon = null }: any) {
   return (
     <div className="mb-8 animate-page-in">
       {eyebrow && (
@@ -23,3 +23,4 @@ export default function PageHeader({ eyebrow, title, description, actions, icon 
     </div>
   )
 }
+
