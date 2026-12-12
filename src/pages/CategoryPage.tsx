@@ -102,7 +102,7 @@ export default function CategoryPage() {
               active={!activeSub}
               onClick={() => setActiveSub('')}
             />
-            {category.subcategories.map((sub) => (
+            {category.subcategories.filter((sub) => (bySub[sub.id] || []).length > 0).map((sub) => (
               <Tag
                 key={sub.id}
                 label={sub.name}
